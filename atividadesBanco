@@ -1,0 +1,68 @@
+# exercício 1
+use mercado; 
+select nome, preco, quantidade from produto where categoria 
+not in ('Higiene', 'Limpeza', 'Padaria')
+and preco > 30
+and quantidade < 50
+order by preco ASC;
+
+# exercício 2
+use mercado; 
+select nome, preco, quantidade
+from produto
+where categoria = 'Alimentos'
+or categoria = 'Bebidas'
+and preco > 30
+and quantidade < 50;
+
+# exercício 3
+use mercado;
+select nome, preco, quantidade
+from produto 
+where quantidade < 50
+and preco > 30
+and categoria not in ('Higiene', 'Limpeza', 'Padaria');
+
+# exercício 4
+use mercado;
+select nome, preco, quantidade
+from produto
+where (categoria = 'Alimentos' or categoria = 'Bebidas')
+and preco > 30
+and quantidade between 0 and 49;
+
+# exercício 5
+use mercado;
+select nome, categoria
+from produto
+where (categoria = 'Alimentos' or categoria = 'Bebidas')
+and (nome like '%arroz%' or nome like '%feijão%');
+
+# exercício 6
+use mercado;
+select nome, categoria
+from produto
+where categoria <> 'Limpeza'
+and nome not like '%sabonete%';
+
+# exercício 7
+use mercado;
+select nome, categoria
+from produto
+where categoria = 'Higiene'
+or nome like '%shampoo%';
+
+# exercício 8
+use mercado;
+select nome, categoria
+from produto
+where categoria not in ('Limpeza', 'Padaria')
+and nome like '%a%';
+
+# exercício 9
+use mercado;
+select nome, categoria
+from produto
+where categoria in ('Alimentos', 'Bebidas', 'Higiene')
+and nome not like '%óleo%'
+and nome not like '%coca-cola%';
